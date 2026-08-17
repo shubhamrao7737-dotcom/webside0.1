@@ -1,0 +1,2073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>KULGURU Education</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    color:#222;
+}
+
+header{
+    background:linear-gradient(135deg,#172554,#2563eb,#06b6d4);
+    color:white;
+    padding:18px 5%;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 3px 15px rgba(0,0,0,.2);
+}
+
+.nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+}
+
+.logo span{
+    color:#facc15;
+}
+
+nav{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+}
+
+nav button{
+    background:rgba(255,255,255,.12);
+    color:white;
+    border:1px solid rgba(255,255,255,.3);
+    padding:9px 14px;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+nav button:hover{
+    background:white;
+    color:#1d4ed8;
+}
+
+.page{
+    display:none;
+    padding:30px 5%;
+    min-height:calc(100vh - 80px);
+}
+
+.page.active{
+    display:block;
+}
+
+.hero{
+    min-height:430px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:linear-gradient(135deg,#dbeafe,#cffafe,#fef3c7);
+    border-radius:25px;
+    padding:40px;
+    animation:fade 1s;
+}
+
+.hero h1{
+    font-size:55px;
+    color:#1e3a8a;
+    margin-bottom:15px;
+}
+
+.hero h2{
+    color:#0f766e;
+    margin-bottom:15px;
+}
+
+.hero p{
+    max-width:700px;
+    line-height:1.7;
+    font-size:18px;
+}
+
+.main-btn{
+    margin-top:25px;
+    padding:14px 25px;
+    border:none;
+    border-radius:30px;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.main-btn:hover{
+    transform:scale(1.05);
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:25px;
+    color:#1e3a8a;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:18px;
+}
+
+.card{
+    background:white;
+    border-radius:18px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+    cursor:pointer;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-7px);
+    box-shadow:0 10px 25px rgba(37,99,235,.2);
+}
+
+.card .icon{
+    font-size:42px;
+    margin-bottom:12px;
+}
+
+.card h3{
+    color:#1d4ed8;
+}
+
+.card p{
+    color:#666;
+    margin-top:7px;
+}
+
+.panel{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+    margin-bottom:25px;
+}
+
+.panel h2{
+    color:#1e3a8a;
+    margin-bottom:20px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:12px;
+}
+
+input,select,textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #cbd5e1;
+    border-radius:10px;
+    outline:none;
+    margin-bottom:10px;
+}
+
+input:focus,select:focus,textarea:focus{
+    border-color:#2563eb;
+}
+
+button{
+    cursor:pointer;
+}
+
+.btn{
+    padding:10px 15px;
+    border:none;
+    border-radius:9px;
+    background:#2563eb;
+    color:white;
+    margin:3px;
+}
+
+.btn-danger{
+    background:#dc2626;
+}
+
+.btn-success{
+    background:#16a34a;
+}
+
+.btn-warning{
+    background:#d97706;
+}
+
+.btn-dark{
+    background:#111827;
+}
+
+.back{
+    background:#475569;
+    color:white;
+    border:none;
+    padding:10px 17px;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+.breadcrumb{
+    background:#e0f2fe;
+    padding:13px;
+    border-radius:10px;
+    margin-bottom:20px;
+    color:#075985;
+    font-weight:bold;
+}
+
+.item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    background:#f8fafc;
+    border:1px solid #e2e8f0;
+    padding:15px;
+    border-radius:12px;
+    margin:8px 0;
+}
+
+.item-info strong{
+    color:#1e40af;
+}
+
+.file-box{
+    background:#f8fafc;
+    padding:15px;
+    border-radius:12px;
+    margin:10px 0;
+    border-left:5px solid #2563eb;
+}
+
+.question{
+    background:#f8fafc;
+    padding:18px;
+    margin:12px 0;
+    border-radius:12px;
+    border:1px solid #e2e8f0;
+}
+
+.option{
+    padding:8px;
+    margin:5px 0;
+    background:white;
+    border-radius:7px;
+}
+
+footer{
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+.badge{
+    display:inline-block;
+    background:#dbeafe;
+    color:#1d4ed8;
+    padding:5px 10px;
+    border-radius:15px;
+    margin:3px;
+}
+
+.empty{
+    text-align:center;
+    padding:30px;
+    color:#64748b;
+}
+
+.search{
+    max-width:600px;
+    margin:0 auto 25px;
+}
+
+.notice{
+    background:#fff7ed;
+    border:1px solid #fed7aa;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:20px;
+}
+
+@keyframes fade{
+    from{opacity:0;transform:translateY(20px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:700px){
+    .nav{
+        flex-direction:column;
+    }
+
+    nav{
+        justify-content:center;
+    }
+
+    .hero h1{
+        font-size:38px;
+    }
+
+    .hero{
+        min-height:380px;
+        padding:25px;
+    }
+
+    .item{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="nav">
+
+<div class="logo">
+📚 <span>KULGURU</span>
+</div>
+
+<nav>
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('classes')">Classes</button>
+<button onclick="showPage('spoken')">English Spoken</button>
+<button onclick="showPage('quiz')">Quiz</button>
+<button onclick="showPage('questions')">Important Questions</button>
+<button onclick="showPage('admin')">Admin</button>
+</nav>
+
+</div>
+</header>
+
+
+<!-- HOME -->
+
+<section id="home" class="page active">
+
+<div class="hero">
+
+<h1>📚 KULGURU</h1>
+
+<h2>Learn • Practice • Succeed</h2>
+
+<p>
+Nursery से Class 10 तक बच्चों के लिए
+Classes, Subjects, Chapters, Topics,
+Notes, PDF, Videos, Quiz और Important Questions
+एक ही Education Platform पर।
+</p>
+
+<button class="main-btn" onclick="showPage('classes')">
+Explore Classes →
+</button>
+
+</div>
+
+<br>
+
+<div class="grid">
+
+<div class="card" onclick="showPage('classes')">
+<div class="icon">🎓</div>
+<h3>Nursery - 10</h3>
+<p>Complete Classes</p>
+</div>
+
+<div class="card" onclick="showPage('spoken')">
+<div class="icon">🗣️</div>
+<h3>English Spoken</h3>
+<p>Speak English Confidently</p>
+</div>
+
+<div class="card" onclick="showPage('quiz')">
+<div class="icon">❓</div>
+<h3>MCQ Quiz</h3>
+<p>Practice Questions</p>
+</div>
+
+<div class="card" onclick="showPage('questions')">
+<div class="icon">⭐</div>
+<h3>Important Questions</h3>
+<p>Exam Preparation</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- CLASSES -->
+
+<section id="classes" class="page">
+
+<h1 class="section-title">🎓 Select Your Class</h1>
+
+<div id="classGrid" class="grid"></div>
+
+</section>
+
+
+<!-- SUBJECTS -->
+
+<section id="subjects" class="page">
+
+<button class="back" onclick="showPage('classes')">← Back</button>
+
+<div id="subjectBread" class="breadcrumb"></div>
+
+<div id="subjectGrid" class="grid"></div>
+
+</section>
+
+
+<!-- CHAPTERS -->
+
+<section id="chapters" class="page">
+
+<button class="back" onclick="showPage('subjects')">← Back</button>
+
+<div id="chapterBread" class="breadcrumb"></div>
+
+<div id="chapterGrid" class="grid"></div>
+
+</section>
+
+
+<!-- TOPICS -->
+
+<section id="topics" class="page">
+
+<button class="back" onclick="showPage('chapters')">← Back</button>
+
+<div id="topicBread" class="breadcrumb"></div>
+
+<div id="topicGrid" class="grid"></div>
+
+</section>
+
+
+<!-- TOPIC CONTENT -->
+
+<section id="content" class="page">
+
+<button class="back" onclick="showPage('topics')">← Back</button>
+
+<div id="contentBread" class="breadcrumb"></div>
+
+<div class="panel">
+
+<h2>📖 Study Material</h2>
+
+<div id="contentFiles"></div>
+
+</div>
+
+</section>
+
+
+<!-- SPOKEN -->
+
+<section id="spoken" class="page">
+
+<h1 class="section-title">🗣️ English Spoken Course</h1>
+
+<div class="grid">
+
+<div class="card">
+<div class="icon">🔤</div>
+<h3>Alphabet & Sounds</h3>
+<p>A-Z, Phonics</p>
+</div>
+
+<div class="card">
+<div class="icon">📖</div>
+<h3>Basic Vocabulary</h3>
+<p>Daily Use Words</p>
+</div>
+
+<div class="card">
+<div class="icon">💬</div>
+<h3>Daily Sentences</h3>
+<p>Everyday English</p>
+</div>
+
+<div class="card">
+<div class="icon">⏰</div>
+<h3>Tenses</h3>
+<p>Present, Past, Future</p>
+</div>
+
+<div class="card">
+<div class="icon">❓</div>
+<h3>Question Formation</h3>
+<p>WH Questions</p>
+</div>
+
+<div class="card">
+<div class="icon">🎤</div>
+<h3>Conversation</h3>
+<p>Speaking Practice</p>
+</div>
+
+<div class="card">
+<div class="icon">🏫</div>
+<h3>School English</h3>
+<p>Classroom Conversation</p>
+</div>
+
+<div class="card">
+<div class="icon">💼</div>
+<h3>Interview English</h3>
+<p>Basic Interview Skills</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- QUIZ -->
+
+<section id="quiz" class="page">
+
+<h1 class="section-title">❓ MCQ Quiz</h1>
+
+<div id="quizContainer"></div>
+
+</section>
+
+
+<!-- IMPORTANT QUESTIONS -->
+
+<section id="questions" class="page">
+
+<h1 class="section-title">⭐ Important Questions</h1>
+
+<div class="search">
+<input type="text"
+id="questionSearch"
+placeholder="Search important question..."
+oninput="displayQuestions()">
+</div>
+
+<div id="questionContainer"></div>
+
+</section>
+
+
+<!-- ADMIN -->
+
+<section id="admin" class="page">
+
+<h1 class="section-title">👨‍💼 Admin Panel</h1>
+
+<div class="notice">
+<b>Admin Information:</b><br>
+यह HTML-only version है। यहां category और content browser में manage किए जा सकते हैं।
+Actual permanent online file storage के लिए backend/cloud storage जरूरी होगा।
+</div>
+
+
+<!-- ADD CLASS -->
+
+<div class="panel">
+
+<h2>🎓 Manage Classes</h2>
+
+<div class="form-grid">
+
+<input id="className"
+placeholder="Example: Class 11">
+
+<button class="btn btn-success"
+onclick="addClass()">
+➕ Add Class
+</button>
+
+</div>
+
+<div id="adminClasses"></div>
+
+</div>
+
+
+<!-- ADD SUBJECT -->
+
+<div class="panel">
+
+<h2>📚 Add Subject</h2>
+
+<select id="adminClassSelect"></select>
+
+<input id="subjectName"
+placeholder="Example: Mathematics">
+
+<button class="btn btn-success"
+onclick="addSubject()">
+➕ Add Subject
+</button>
+
+</div>
+
+
+<!-- ADD CHAPTER -->
+
+<div class="panel">
+
+<h2>📕 Add Chapter</h2>
+
+<select id="chapterClassSelect"
+onchange="updateAdminSubjectSelect()"></select>
+
+<select id="chapterSubjectSelect"></select>
+
+<input id="chapterName"
+placeholder="Example: Real Numbers">
+
+<button class="btn btn-success"
+onclick="addChapter()">
+➕ Add Chapter
+</button>
+
+</div>
+
+
+<!-- ADD TOPIC -->
+
+<div class="panel">
+
+<h2>📝 Add Topic</h2>
+
+<select id="topicClassSelect"
+onchange="updateTopicSubjects()"></select>
+
+<select id="topicSubjectSelect"
+onchange="updateTopicChapters()"></select>
+
+<select id="topicChapterSelect"></select>
+
+<input id="topicName"
+placeholder="Example: Euclid's Division Algorithm">
+
+<button class="btn btn-success"
+onclick="addTopic()">
+➕ Add Topic
+</button>
+
+</div>
+
+
+<!-- UPLOAD MATERIAL -->
+
+<div class="panel">
+
+<h2>📤 Upload Study Material</h2>
+
+<div class="form-grid">
+
+<select id="fileClass"
+onchange="updateFileSubjects()"></select>
+
+<select id="fileSubject"
+onchange="updateFileChapters()"></select>
+
+<select id="fileChapter"
+onchange="updateFileTopics()"></select>
+
+<select id="fileTopic"></select>
+
+</div>
+
+<select id="fileType">
+<option value="PDF">📄 PDF</option>
+<option value="Video">🎥 Video</option>
+<option value="File">📁 Other File</option>
+</select>
+
+<input type="text"
+id="fileTitle"
+placeholder="Material title">
+
+<input type="file"
+id="materialFile">
+
+<button class="btn btn-success"
+onclick="uploadMaterial()">
+📤 Add Material
+</button>
+
+<div id="adminMaterials"></div>
+
+</div>
+
+
+<!-- ADD QUESTION -->
+
+<div class="panel">
+
+<h2>⭐ Important Question</h2>
+
+<textarea
+id="importantQuestion"
+rows="3"
+placeholder="Write important question..."></textarea>
+
+<button class="btn btn-success"
+onclick="addQuestion()">
+➕ Add Question
+</button>
+
+</div>
+
+
+<!-- ADD QUIZ -->
+
+<div class="panel">
+
+<h2>❓ Add MCQ Quiz</h2>
+
+<input id="quizQuestion"
+placeholder="Question">
+
+<input id="optionA"
+placeholder="Option A">
+
+<input id="optionB"
+placeholder="Option B">
+
+<input id="optionC"
+placeholder="Option C">
+
+<input id="optionD"
+placeholder="Option D">
+
+<select id="correctAnswer">
+
+<option value="A">Correct Answer: A</option>
+<option value="B">Correct Answer: B</option>
+<option value="C">Correct Answer: C</option>
+<option value="D">Correct Answer: D</option>
+
+</select>
+
+<button class="btn btn-success"
+onclick="addQuiz()">
+➕ Add Quiz
+</button>
+
+</div>
+
+</section>
+
+
+<footer>
+
+<p>© 2026 KULGURU Education</p>
+
+<p>Learn • Practice • Succeed</p>
+
+</footer>
+
+
+<script>
+
+let data = JSON.parse(localStorage.getItem("kulguruData"));
+
+if(!data){
+
+data = {
+
+classes:[
+
+{
+name:"Nursery",
+subjects:[
+{
+name:"English",
+chapters:[
+{
+name:"Basic English",
+topics:["Alphabet","A-Z Writing","Phonics","Picture Words"]
+}
+]
+},
+{
+name:"Hindi",
+chapters:[
+{
+name:"हिंदी प्रारंभिक",
+topics:["स्वर","व्यंजन","चित्र पहचान"]
+}
+]
+},
+{
+name:"Mathematics",
+chapters:[
+{
+name:"Basic Maths",
+topics:["Counting 1-20","Shapes","Big-Small","More-Less"]
+}
+]
+}
+]
+},
+
+{
+name:"LKG",
+subjects:[
+{
+name:"English",
+chapters:[
+{
+name:"English Basics",
+topics:["Alphabet","Phonics","Capital Letters","Small Letters"]
+}
+]
+},
+{
+name:"Hindi",
+chapters:[
+{
+name:"हिंदी",
+topics:["स्वर","व्यंजन","मात्रा परिचय"]
+}
+]
+},
+{
+name:"Mathematics",
+chapters:[
+{
+name:"Numbers",
+topics:["Counting","Addition Basics","Shapes"]
+}
+]
+}
+]
+},
+
+{
+name:"UKG",
+subjects:[
+{
+name:"English",
+chapters:[
+{
+name:"English",
+topics:["Reading","Writing","Words","Sentences"]
+}
+]
+},
+{
+name:"Hindi",
+chapters:[
+{
+name:"हिंदी",
+topics:["मात्राएँ","शब्द","वाक्य"]
+}
+]
+},
+{
+name:"Mathematics",
+chapters:[
+{
+name:"Maths",
+topics:["Numbers","Addition","Subtraction","Shapes"]
+}
+]
+}
+]
+}
+
+],
+
+materials:[],
+questions:[],
+quizzes:[]
+
+};
+
+localStorage.setItem("kulguruData",JSON.stringify(data));
+
+}
+
+let currentClass=null;
+let currentSubject=null;
+let currentChapter=null;
+let currentTopic=null;
+
+
+function save(){
+
+localStorage.setItem(
+"kulguruData",
+JSON.stringify(data)
+);
+
+}
+
+
+function showPage(id){
+
+document.querySelectorAll(".page")
+.forEach(p=>p.classList.remove("active"));
+
+document.getElementById(id)
+.classList.add("active");
+
+window.scrollTo(0,0);
+
+if(id==="classes")
+renderClasses();
+
+if(id==="admin")
+refreshAdmin();
+
+if(id==="quiz")
+displayQuiz();
+
+if(id==="questions")
+displayQuestions();
+
+}
+
+
+function renderClasses(){
+
+let box=document.getElementById("classGrid");
+
+box.innerHTML="";
+
+data.classes.forEach((c,i)=>{
+
+box.innerHTML+=`
+
+<div class="card"
+onclick="openSubjects(${i})">
+
+<div class="icon">🎓</div>
+
+<h3>${escapeHTML(c.name)}</h3>
+
+<p>${c.subjects.length} Subjects</p>
+
+</div>
+
+`;
+
+});
+
+}
+
+
+function openSubjects(i){
+
+currentClass=i;
+
+document.getElementById("subjectBread")
+.innerHTML=
+"🎓 "+escapeHTML(data.classes[i].name);
+
+let box=document.getElementById("subjectGrid");
+
+box.innerHTML="";
+
+data.classes[i].subjects.forEach((s,j)=>{
+
+box.innerHTML+=`
+
+<div class="card"
+onclick="openChapters(${j})">
+
+<div class="icon">📚</div>
+
+<h3>${escapeHTML(s.name)}</h3>
+
+<p>${s.chapters.length} Chapters</p>
+
+</div>
+
+`;
+
+});
+
+showPage("subjects");
+
+}
+
+
+function openChapters(j){
+
+currentSubject=j;
+
+let c=data.classes[currentClass];
+
+let s=c.subjects[j];
+
+document.getElementById("chapterBread")
+.innerHTML=
+"🎓 "+escapeHTML(c.name)+
+" → 📚 "+escapeHTML(s.name);
+
+let box=document.getElementById("chapterGrid");
+
+box.innerHTML="";
+
+s.chapters.forEach((ch,k)=>{
+
+box.innerHTML+=`
+
+<div class="card"
+onclick="openTopics(${k})">
+
+<div class="icon">📕</div>
+
+<h3>${escapeHTML(ch.name)}</h3>
+
+<p>${ch.topics.length} Topics</p>
+
+</div>
+
+`;
+
+});
+
+showPage("chapters");
+
+}
+
+
+function openTopics(k){
+
+currentChapter=k;
+
+let c=data.classes[currentClass];
+
+let s=c.subjects[currentSubject];
+
+let ch=s.chapters[k];
+
+document.getElementById("topicBread")
+.innerHTML=
+"🎓 "+escapeHTML(c.name)+
+" → 📚 "+escapeHTML(s.name)+
+" → 📕 "+escapeHTML(ch.name);
+
+let box=document.getElementById("topicGrid");
+
+box.innerHTML="";
+
+ch.topics.forEach((t,i)=>{
+
+box.innerHTML+=`
+
+<div class="card"
+onclick="openContent('${encodeURIComponent(t)}')">
+
+<div class="icon">📝</div>
+
+<h3>${escapeHTML(t)}</h3>
+
+<p>Study Material</p>
+
+</div>
+
+`;
+
+});
+
+showPage("topics");
+
+}
+
+
+function openContent(encoded){
+
+currentTopic=decodeURIComponent(encoded);
+
+let c=data.classes[currentClass];
+
+let s=c.subjects[currentSubject];
+
+let ch=s.chapters[currentChapter];
+
+document.getElementById("contentBread")
+.innerHTML=
+"🎓 "+escapeHTML(c.name)+
+" → 📚 "+escapeHTML(s.name)+
+" → 📕 "+escapeHTML(ch.name)+
+" → 📝 "+escapeHTML(currentTopic);
+
+let materials=data.materials.filter(m=>
+m.className===c.name &&
+m.subjectName===s.name &&
+m.chapterName===ch.name &&
+m.topicName===currentTopic
+);
+
+let box=document.getElementById("contentFiles");
+
+if(materials.length===0){
+
+box.innerHTML=
+`<div class="empty">
+📂 इस Topic के लिए अभी कोई material upload नहीं है।
+</div>`;
+
+}else{
+
+box.innerHTML="";
+
+materials.forEach(m=>{
+
+box.innerHTML+=`
+
+<div class="file-box">
+
+<h3>${fileIcon(m.type)} ${escapeHTML(m.title)}</h3>
+
+<span class="badge">${escapeHTML(m.type)}</span>
+
+<p>Class: ${escapeHTML(m.className)}</p>
+<p>Subject: ${escapeHTML(m.subjectName)}</p>
+<p>Chapter: ${escapeHTML(m.chapterName)}</p>
+<p>Topic: ${escapeHTML(m.topicName)}</p>
+
+</div>
+
+`;
+
+});
+
+}
+
+showPage("content");
+
+}
+
+
+function fileIcon(type){
+
+if(type==="PDF") return "📄";
+if(type==="Video") return "🎥";
+return "📁";
+
+}
+
+
+function addClass(){
+
+let name=document.getElementById("className")
+.value.trim();
+
+if(!name){
+
+alert("Class name enter करें");
+return;
+
+}
+
+data.classes.push({
+name:name,
+subjects:[]
+});
+
+document.getElementById("className").value="";
+
+save();
+refreshAdmin();
+
+alert("Class added successfully!");
+
+}
+
+
+function addSubject(){
+
+let ci=document.getElementById("adminClassSelect").value;
+
+let name=document.getElementById("subjectName")
+.value.trim();
+
+if(ci==="" || !name){
+
+alert("Class और Subject दोनों select/enter करें");
+return;
+
+}
+
+data.classes[ci].subjects.push({
+name:name,
+chapters:[]
+});
+
+document.getElementById("subjectName").value="";
+
+save();
+refreshAdmin();
+
+alert("Subject added!");
+
+}
+
+
+function addChapter(){
+
+let ci=document.getElementById("chapterClassSelect").value;
+let si=document.getElementById("chapterSubjectSelect").value;
+
+let name=document.getElementById("chapterName")
+.value.trim();
+
+if(ci==="" || si==="" || !name){
+
+alert("Class, Subject और Chapter भरें");
+return;
+
+}
+
+data.classes[ci].subjects[si]
+.chapters.push({
+name:name,
+topics:[]
+});
+
+document.getElementById("chapterName").value="";
+
+save();
+refreshAdmin();
+
+alert("Chapter added!");
+
+}
+
+
+function addTopic(){
+
+let ci=document.getElementById("topicClassSelect").value;
+let si=document.getElementById("topicSubjectSelect").value;
+let chi=document.getElementById("topicChapterSelect").value;
+
+let name=document.getElementById("topicName")
+.value.trim();
+
+if(ci==="" || si==="" || chi==="" || !name){
+
+alert("सभी options select करें");
+return;
+
+}
+
+data.classes[ci]
+.subjects[si]
+.chapters[chi]
+.topics.push(name);
+
+document.getElementById("topicName").value="";
+
+save();
+refreshAdmin();
+
+alert("Topic added!");
+
+}
+
+
+function refreshAdmin(){
+
+fillClassSelect(
+"adminClassSelect"
+);
+
+fillClassSelect(
+"chapterClassSelect"
+);
+
+fillClassSelect(
+"topicClassSelect"
+);
+
+fillClassSelect(
+"fileClass"
+);
+
+updateAdminSubjectSelect();
+updateTopicSubjects();
+updateFileSubjects();
+
+displayAdminClasses();
+displayAdminMaterials();
+
+}
+
+
+function fillClassSelect(id){
+
+let select=document.getElementById(id);
+
+if(!select)return;
+
+let old=select.value;
+
+select.innerHTML=
+`<option value="">Select Class</option>`;
+
+data.classes.forEach((c,i)=>{
+
+select.innerHTML+=
+`<option value="${i}">${escapeHTML(c.name)}</option>`;
+
+});
+
+if([...select.options].some(o=>o.value===old))
+select.value=old;
+
+}
+
+
+function updateAdminSubjectSelect(){
+
+let ci=document.getElementById(
+"chapterClassSelect"
+).value;
+
+let select=document.getElementById(
+"chapterSubjectSelect"
+);
+
+select.innerHTML=
+`<option value="">Select Subject</option>`;
+
+if(ci==="")return;
+
+data.classes[ci].subjects.forEach((s,i)=>{
+
+select.innerHTML+=
+`<option value="${i}">${escapeHTML(s.name)}</option>`;
+
+});
+
+}
+
+
+function updateTopicSubjects(){
+
+let ci=document.getElementById(
+"topicClassSelect"
+).value;
+
+let select=document.getElementById(
+"topicSubjectSelect"
+);
+
+select.innerHTML=
+`<option value="">Select Subject</option>`;
+
+document.getElementById(
+"topicChapterSelect"
+).innerHTML=
+`<option value="">Select Chapter</option>`;
+
+if(ci==="")return;
+
+data.classes[ci].subjects.forEach((s,i)=>{
+
+select.innerHTML+=
+`<option value="${i}">${escapeHTML(s.name)}</option>`;
+
+});
+
+}
+
+
+function updateTopicChapters(){
+
+let ci=document.getElementById(
+"topicClassSelect"
+).value;
+
+let si=document.getElementById(
+"topicSubjectSelect"
+).value;
+
+let select=document.getElementById(
+"topicChapterSelect"
+);
+
+select.innerHTML=
+`<option value="">Select Chapter</option>`;
+
+if(ci==="" || si==="")return;
+
+data.classes[ci]
+.subjects[si]
+.chapters.forEach((ch,i)=>{
+
+select.innerHTML+=
+`<option value="${i}">${escapeHTML(ch.name)}</option>`;
+
+});
+
+}
+
+
+function updateFileSubjects(){
+
+let ci=document.getElementById(
+"fileClass"
+).value;
+
+let select=document.getElementById(
+"fileSubject"
+);
+
+select.innerHTML=
+`<option value="">Select Subject</option>`;
+
+document.getElementById(
+"fileChapter"
+).innerHTML=
+`<option value="">Select Chapter</option>`;
+
+document.getElementById(
+"fileTopic"
+).innerHTML=
+`<option value="">Select Topic</option>`;
+
+if(ci==="")return;
+
+data.classes[ci].subjects.forEach((s,i)=>{
+
+select.innerHTML+=
+`<option value="${i}">${escapeHTML(s.name)}</option>`;
+
+});
+
+}
+
+
+function updateFileChapters(){
+
+let ci=document.getElementById("fileClass").value;
+let si=document.getElementById("fileSubject").value;
+
+let select=document.getElementById("fileChapter");
+
+select.innerHTML=
+`<option value="">Select Chapter</option>`;
+
+document.getElementById("fileTopic")
+.innerHTML=
+`<option value="">Select Topic</option>`;
+
+if(ci==="" || si==="")return;
+
+data.classes[ci].subjects[si].chapters
+.forEach((ch,i)=>{
+
+select.innerHTML+=
+`<option value="${i}">${escapeHTML(ch.name)}</option>`;
+
+});
+
+}
+
+
+function updateFileTopics(){
+
+let ci=document.getElementById("fileClass").value;
+let si=document.getElementById("fileSubject").value;
+let chi=document.getElementById("fileChapter").value;
+
+let select=document.getElementById("fileTopic");
+
+select.innerHTML=
+`<option value="">Select Topic</option>`;
+
+if(ci==="" || si==="" || chi==="")return;
+
+data.classes[ci]
+.subjects[si]
+.chapters[chi]
+.topics.forEach(t=>{
+
+select.innerHTML+=
+`<option value="${escapeHTML(t)}">${escapeHTML(t)}</option>`;
+
+});
+
+}
+
+
+function uploadMaterial(){
+
+let ci=document.getElementById("fileClass").value;
+let si=document.getElementById("fileSubject").value;
+let chi=document.getElementById("fileChapter").value;
+let ti=document.getElementById("fileTopic").value;
+
+let type=document.getElementById("fileType").value;
+
+let title=document.getElementById("fileTitle").value.trim();
+
+let file=document.getElementById("materialFile").files[0];
+
+if(ci==="" || si==="" || chi==="" || ti==="" || !file){
+
+alert("Class, Subject, Chapter, Topic और File select करें");
+return;
+
+}
+
+if(!title)
+title=file.name;
+
+let c=data.classes[ci];
+let s=c.subjects[si];
+let ch=s.chapters[chi];
+
+data.materials.push({
+
+id:Date.now(),
+
+className:c.name,
+
+subjectName:s.name,
+
+chapterName:ch.name,
+
+topicName:ti,
+
+type:type,
+
+title:title,
+
+fileName:file.name
+
+});
+
+save();
+
+displayAdminMaterials();
+
+document.getElementById("fileTitle").value="";
+document.getElementById("materialFile").value="";
+
+alert(
+"Material successfully added!\n\n"+
+"Class: "+c.name+
+"\nSubject: "+s.name+
+"\nChapter: "+ch.name+
+"\nTopic: "+ti
+);
+
+}
+
+
+function displayAdminClasses(){
+
+let box=document.getElementById(
+"adminClasses"
+);
+
+box.innerHTML="";
+
+data.classes.forEach((c,i)=>{
+
+let subjects="";
+
+c.subjects.forEach((s,j)=>{
+
+let chapters="";
+
+s.chapters.forEach((ch,k)=>{
+
+let topics=ch.topics.map(t=>
+`<span class="badge">${escapeHTML(t)}</span>`
+).join("");
+
+chapters+=`
+
+<div class="item">
+
+<div class="item-info">
+
+<strong>📕 ${escapeHTML(ch.name)}</strong>
+
+<div>${topics || "No topics"}</div>
+
+</div>
+
+<button class="btn btn-danger"
+onclick="deleteChapter(${i},${j},${k})">
+Delete
+</button>
+
+</div>
+
+`;
+
+});
+
+subjects+=`
+
+<div class="item">
+
+<div class="item-info">
+
+<strong>📚 ${escapeHTML(s.name)}</strong>
+
+<br>
+
+${chapters || "No chapters"}
+
+</div>
+
+<button class="btn btn-danger"
+onclick="deleteSubject(${i},${j})">
+Delete
+</button>
+
+</div>
+
+`;
+
+});
+
+box.innerHTML+=`
+
+<div class="item">
+
+<div class="item-info">
+
+<strong>🎓 ${escapeHTML(c.name)}</strong>
+
+<br>
+
+${subjects || "No subjects"}
+
+</div>
+
+<button class="btn btn-danger"
+onclick="deleteClass(${i})">
+Delete
+</button>
+
+</div>
+
+`;
+
+});
+
+}
+
+
+function deleteClass(i){
+
+if(!confirm("इस Class को delete करना है?"))
+return;
+
+data.classes.splice(i,1);
+
+save();
+refreshAdmin();
+
+}
+
+
+function deleteSubject(ci,si){
+
+if(!confirm("इस Subject को delete करना है?"))
+return;
+
+data.classes[ci].subjects.splice(si,1);
+
+save();
+refreshAdmin();
+
+}
+
+
+function deleteChapter(ci,si,chi){
+
+if(!confirm("इस Chapter को delete करना है?"))
+return;
+
+data.classes[ci]
+.subjects[si]
+.chapters.splice(chi,1);
+
+save();
+refreshAdmin();
+
+}
+
+
+function displayAdminMaterials(){
+
+let box=document.getElementById(
+"adminMaterials"
+);
+
+if(!box)return;
+
+box.innerHTML="<h3>Uploaded Materials</h3>";
+
+if(data.materials.length===0){
+
+box.innerHTML+=
+`<div class="empty">No materials uploaded.</div>`;
+
+return;
+
+}
+
+data.materials.forEach((m,i)=>{
+
+box.innerHTML+=`
+
+<div class="file-box">
+
+<strong>
+${fileIcon(m.type)}
+${escapeHTML(m.title)}
+</strong>
+
+<br>
+
+<span class="badge">${escapeHTML(m.type)}</span>
+
+<p>
+${escapeHTML(m.className)}
+→
+${escapeHTML(m.subjectName)}
+→
+${escapeHTML(m.chapterName)}
+→
+${escapeHTML(m.topicName)}
+</p>
+
+<p>File: ${escapeHTML(m.fileName)}</p>
+
+<button class="btn btn-danger"
+onclick="deleteMaterial(${i})">
+Delete
+</button>
+
+</div>
+
+`;
+
+});
+
+}
+
+
+function deleteMaterial(i){
+
+if(!confirm("Material delete करना है?"))
+return;
+
+data.materials.splice(i,1);
+
+save();
+displayAdminMaterials();
+
+}
+
+
+function addQuestion(){
+
+let q=document.getElementById(
+"importantQuestion"
+).value.trim();
+
+if(!q){
+
+alert("Question लिखें");
+return;
+
+}
+
+data.questions.push({
+id:Date.now(),
+question:q
+});
+
+document.getElementById(
+"importantQuestion"
+).value="";
+
+save();
+
+displayQuestions();
+
+alert("Question added!");
+
+}
+
+
+function displayQuestions(){
+
+let box=document.getElementById(
+"questionContainer"
+);
+
+if(!box)return;
+
+let search=document.getElementById(
+"questionSearch"
+)?.value.toLowerCase() || "";
+
+let list=data.questions.filter(q=>
+q.question.toLowerCase().includes(search)
+);
+
+if(list.length===0){
+
+box.innerHTML=
+`<div class="empty">
+कोई Important Question नहीं मिला।
+</div>`;
+
+return;
+
+}
+
+box.innerHTML="";
+
+list.forEach((q,i)=>{
+
+box.innerHTML+=`
+
+<div class="question">
+
+<h3>⭐ ${escapeHTML(q.question)}</h3>
+
+<br>
+
+<button class="btn btn-danger"
+onclick="deleteQuestion(${data.questions.indexOf(q)})">
+Delete
+</button>
+
+</div>
+
+`;
+
+});
+
+}
+
+
+function deleteQuestion(i){
+
+if(!confirm("Question delete करना है?"))
+return;
+
+data.questions.splice(i,1);
+
+save();
+displayQuestions();
+
+}
+
+
+function addQuiz(){
+
+let question=document.getElementById(
+"quizQuestion"
+).value.trim();
+
+let a=document.getElementById(
+"optionA"
+).value.trim();
+
+let b=document.getElementById(
+"optionB"
+).value.trim();
+
+let c=document.getElementById(
+"optionC"
+).value.trim();
+
+let d=document.getElementById(
+"optionD"
+).value.trim();
+
+let correct=document.getElementById(
+"correctAnswer"
+).value;
+
+if(!question || !a || !b || !c || !d){
+
+alert("Question और सभी options भरें");
+return;
+
+}
+
+data.quizzes.push({
+
+id:Date.now(),
+
+question:question,
+
+options:{
+A:a,
+B:b,
+C:c,
+D:d
+},
+
+correct:correct
+
+});
+
+document.getElementById("quizQuestion").value="";
+document.getElementById("optionA").value="";
+document.getElementById("optionB").value="";
+document.getElementById("optionC").value="";
+document.getElementById("optionD").value="";
+
+save();
+
+displayQuiz();
+
+alert("Quiz added!");
+
+}
+
+
+function displayQuiz(){
+
+let box=document.getElementById(
+"quizContainer"
+);
+
+if(!box)return;
+
+if(data.quizzes.length===0){
+
+box.innerHTML=
+`<div class="empty">
+अभी कोई Quiz उपलब्ध नहीं है।
+</div>`;
+
+return;
+
+}
+
+box.innerHTML="";
+
+data.quizzes.forEach((q,i)=>{
+
+box.innerHTML+=`
+
+<div class="question">
+
+<h3>${i+1}. ${escapeHTML(q.question)}</h3>
+
+<div class="option">
+A. ${escapeHTML(q.options.A)}
+</div>
+
+<div class="option">
+B. ${escapeHTML(q.options.B)}
+</div>
+
+<div class="option">
+C. ${escapeHTML(q.options.C)}
+</div>
+
+<div class="option">
+D. ${escapeHTML(q.options.D)}
+</div>
+
+<button class="btn"
+onclick="showAnswer('${q.correct}')">
+Show Answer
+</button>
+
+<button class="btn btn-danger"
+onclick="deleteQuiz(${i})">
+Delete
+</button>
+
+<div id="answer${i}"></div>
+
+</div>
+
+`;
+
+});
+
+}
+
+
+function showAnswer(ans){
+
+alert("Correct Answer: "+ans);
+
+}
+
+
+function deleteQuiz(i){
+
+if(!confirm("Quiz delete करना है?"))
+return;
+
+data.quizzes.splice(i,1);
+
+save();
+displayQuiz();
+
+}
+
+
+function escapeHTML(str){
+
+return String(str)
+.replace(/&/g,"&amp;")
+.replace(/</g,"&lt;")
+.replace(/>/g,"&gt;")
+.replace(/"/g,"&quot;")
+.replace(/'/g,"&#039;");
+
+}
+
+
+/* INITIAL */
+
+renderClasses();
+refreshAdmin();
+
+</script>
+
+</body>
+</html>
